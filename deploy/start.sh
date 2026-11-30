@@ -4,7 +4,7 @@
 # neu starten kann statt stillschweigend halb kaputt weiterzulaufen).
 set -e
 
-node /app/api/src/server.js &
+PORT=3001 HOST=127.0.0.1 node /app/api/src/server.js &
 API_PID=$!
 
 nginx -g "daemon off;" &
