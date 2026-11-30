@@ -1,0 +1,10 @@
+{
+  "name": "approxon-qa",
+  "private": true,
+  "type": "module",
+  "description": "Testwerkzeuge (nicht Teil der Website)",
+  "dependencies": {
+    "axe-core": "4.10.3",
+    "puppeteer-core": "23.11.1"
+  }
+}

@@ -1,0 +1,18 @@
+# Abhängigkeiten und Build
+node_modules/
+web/dist/
+api/data/
+*.db
+*.db-wal
+*.db-shm
+
+# Lehrveranstaltungsunterlagen – urheberrechtlich geschützt bzw. mit personenbezogenen Daten.
+# Nur lokale Inspiration, NIE veröffentlichen oder hochladen.
+Angabe/
+Experimentalpysik1/
+*.zip
+
+# Lokale Einstellungen
+.env
+.env.*
+.claude/settings.local.json
