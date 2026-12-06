@@ -1,0 +1,21 @@
+# Approxon – robots.txt
+# Suchmaschinen dürfen die Website indexieren.
+# Text- und Data-Mining (z. B. KI-Training) ist nicht erlaubt:
+# maschinenlesbarer Nutzungsvorbehalt nach § 42h UrhG.
+
+User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=no
+Allow: /
+Disallow: /api/
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /

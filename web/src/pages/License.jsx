@@ -72,14 +72,14 @@ export default function License() {
           <li>den Lizenzschlüssel weiterzugeben, zu verkaufen, zu vermieten oder öffentlich zu teilen;</li>
           <li>die Aufgabenbibliothek, Texte oder Grafiken systematisch auszulesen („Scraping“), zu vervielfältigen oder in eigene Produkte zu übernehmen;</li>
           <li>Bots, Skripte oder andere Automatisierung im Ranking einzusetzen oder Ergebnisse zu manipulieren;</li>
-          <li>die Software zu dekompilieren oder zurückzuentwickeln, soweit dies nicht nach § 40e UrhG (Herstellung der Interoperabilität) zwingend erlaubt ist;</li>
+          <li>die Software zu dekompilieren oder zurückzuentwickeln, soweit dies nicht nach § 40e UrhG (z. B. zur Herstellung der Interoperabilität oder zur Fehlerbehebung) zwingend erlaubt ist;</li>
           <li>Urheberrechts- und Markenhinweise zu entfernen oder zu verändern.</li>
         </ul>
 
         <h2 id="rechte-firma">5. Rechte, die bei Approxon Labs bleiben</h2>
         <p>Mit dem Kauf erwirbst du <strong>kein Eigentum</strong> an der Software. Bei der {company.name} verbleiben insbesondere:</p>
         <ul>
-          <li>alle <strong>Urheber- und Werknutzungsrechte</strong> am Quellcode, an der Benutzeroberfläche, den Texten, Grafiken und Animationen (UrhG);</li>
+          <li>alle <strong>Werknutzungsrechte</strong> am Quellcode, an der Benutzeroberfläche, den Texten, Grafiken und Animationen (UrhG). Urheber ist {company.ceo}, der sie der {company.name} ausschließlich eingeräumt hat (siehe <Link to="/medien">Medien & Lizenzen</Link>);</li>
           <li>das <strong>Schutzrecht des Datenbankherstellers</strong> an der Aufgabenbibliothek (§§ 76c ff. UrhG);</li>
           <li>die Rechte an den <strong>Marken</strong> „Approxon“ (Wortbildmarke, Mustermarke und Bewegungsmarke) sowie am Unternehmenskennzeichen;</li>
           <li>das Recht, Approxon weiterzuentwickeln, Funktionen zu ändern und neue Inhalte hinzuzufügen. Bereits gekaufte Pro-Themen nehmen wir dir nicht weg;</li>

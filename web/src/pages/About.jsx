@@ -24,12 +24,17 @@ export default function About() {
       title="Über uns & unsere Marken"
       heading="Über uns"
       eyebrow="Approxon Labs"
-      lead="Physik soll sich im Kopf anfühlen, nicht im Taschenrechner."
+      lead="Ungefähr richtig ist oft genau richtig."
     >
       <div className="prose">
         <p>
-          {company.name} ist eine Ein-Personen-Firma aus {company.city}, gegründet {company.founded} von {company.ceo}.
-          Der Name verbindet „approx“ (≈, ungefähr) mit der Endung „-on“ von Teilchen wie Photon oder Elektron:
+          Ich studiere selbst Physik. Bei mir und bei vielen anderen sehe ich immer wieder dasselbe: Es scheitert
+          selten an der Formel, sondern am Abschätzen. Ist das Ergebnis 10⁻³ oder 10³? Wer das schnell sieht,
+          findet Fehler sofort. Dieses Gefühl für Größenordnungen kommt nur durch Übung.
+        </p>
+        <p>
+          Deshalb habe ich {company.founded} in {company.city} Approxon gegründet, als Ein-Personen-Firma. Der Name
+          verbindet „approx“ (≈, ungefähr) mit der Endung „-on“ von Teilchen wie Photon oder Elektron:
           <strong> Approxon ist das Teilchen des Abschätzens.</strong>
         </p>
       </div>

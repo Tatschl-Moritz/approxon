@@ -37,12 +37,9 @@ export default function Imprint() {
           einsehbar bei der Gewerbebehörde.
         </p>
 
-        <h2>Online-Streitbeilegung</h2>
+        <h2>Streitbeilegung</h2>
         <p>
-          Plattform der EU-Kommission zur Online-Streitbeilegung:{" "}
-          <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noreferrer">
-            ec.europa.eu/consumers/odr
-          </a>. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer
+          Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer
           Verbraucherschlichtungsstelle teilzunehmen.
         </p>
 
@@ -63,8 +60,8 @@ export default function Imprint() {
         </p>
 
         <p>
-          Urheberrechtlich geschützte Inhalte dieser Website – Details zu verwendeten Medien und Lizenzen
-          siehe <Link to="/medien">Medien &amp; Lizenzen</Link>.
+          Hinweise zu Urheberrechten und Lizenzen der verwendeten Medien findest du unter{" "}
+          <Link to="/medien">Medien &amp; Lizenzen</Link>.
         </p>
       </div>
     </Page>

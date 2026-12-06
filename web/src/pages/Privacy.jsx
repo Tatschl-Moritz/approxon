@@ -23,6 +23,7 @@ export default function Privacy() {
           <li><a href="#rechte">Deine Rechte als betroffene Person</a></li>
           <li><a href="#beschwerde">Beschwerderecht</a></li>
           <li><a href="#drittland">Keine Datenweitergabe ins Ausland</a></li>
+          <li><a href="#pflicht">Pflicht zur Bereitstellung und automatisierte Entscheidungen</a></li>
           <li><a href="#kontakt-ds">Kontakt für Datenschutzanfragen</a></li>
         </ol>
       </nav>
@@ -198,7 +199,7 @@ export default function Privacy() {
         </ul>
         <p>
           Wir beantworten Anfragen grundsätzlich innerhalb eines Monats und kostenlos, außer bei offenkundig
-          unbegründeten oder exzessiven Anträgen. Nutze dafür die Kontaktdaten in Abschnitt 12.
+          unbegründeten oder exzessiven Anträgen. Nutze dafür die Kontaktdaten in Abschnitt 13.
         </p>
 
         <h2 id="beschwerde">10. Beschwerderecht</h2>
@@ -220,7 +221,15 @@ export default function Privacy() {
           Drittland (außerhalb der EU/des EWR) findet nicht statt.
         </p>
 
-        <h2 id="kontakt-ds">12. Kontakt für Datenschutzanfragen</h2>
+        <h2 id="pflicht">12. Pflicht zur Bereitstellung und automatisierte Entscheidungen</h2>
+        <p>
+          Du bist weder gesetzlich noch vertraglich verpflichtet, uns personenbezogene Daten bereitzustellen.
+          Ohne Nickname kannst du lediglich nicht am Ranking teilnehmen. Alle anderen Funktionen nutzt du ohne
+          Angaben. Eine automatisierte Entscheidungsfindung einschließlich Profiling (Art. 22 DSGVO) findet
+          nicht statt.
+        </p>
+
+        <h2 id="kontakt-ds">13. Kontakt für Datenschutzanfragen</h2>
         <p>
           Für alle Anliegen zu dieser Datenschutzerklärung, zu deinen Rechten oder zur Löschung deiner Daten
           wende dich bitte an {company.realOperator.name}:{" "}
