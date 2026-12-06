@@ -33,8 +33,11 @@ export default function Accessibility() {
 
         <h2>2. Stand der Vereinbarkeit</h2>
         <p>
-          Diese Website ist <strong>vollständig vereinbar</strong> mit WCAG 2.2 AA. Bei unserer automatischen und
+          Diese Website ist <strong>teilweise vereinbar</strong> mit WCAG 2.2 AA. Bei unserer automatischen und
           manuellen Prüfung (siehe Abschnitt 4) haben wir keine Verstöße gegen die Erfolgskriterien gefunden.
+          „Teilweise“ geben wir an, weil mathematische Formeln nicht mit allen Screenreadern gleich gut
+          funktionieren, die Website noch nicht von Menschen mit Behinderungen getestet wurde und auch eine
+          sorgfältige Prüfung nicht jeden Fehler findet (siehe Abschnitt 3 und 4).
         </p>
 
         <h3>Was wir für Barrierefreiheit tun</h3>
@@ -52,10 +55,7 @@ export default function Accessibility() {
         </ul>
 
         <h2>3. Nicht barrierefreie Inhalte</h2>
-        <p>
-          Uns sind keine Inhalte bekannt, die nicht barrierefrei sind. Zu folgenden Punkten geben wir trotzdem
-          Hinweise:
-        </p>
+        <p>Die folgenden Inhalte sind nicht oder nur eingeschränkt barrierefrei:</p>
         <ul>
           <li>
             <strong>Zeitlimit in der Blitzrunde:</strong> Die Blitzrunde dauert genau 60 Sekunden und lässt sich nicht
