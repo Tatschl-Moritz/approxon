@@ -16,3 +16,6 @@ Experimentalpysik1/
 .env
 .env.*
 .claude/settings.local.json
+
+# Markenrecherche (Screenshots/PDF, enthält Namen fremder Inhaber) – nur lokal
+ergebniss.pdf

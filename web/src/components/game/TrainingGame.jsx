@@ -6,7 +6,6 @@ import {
 } from "@shared/tasks.js";
 import { createRng, randomSeed } from "@shared/random.js";
 import { isPro } from "../../lib/storage.js";
-import { play } from "../../lib/sound.js";
 import TaskView from "./TaskView.jsx";
 import Feedback from "./Feedback.jsx";
 
@@ -58,9 +57,6 @@ export default function TrainingGame(props) {
     let correctCount = stats.correct;
     if (correct) {
       correctCount += 1;
-      play("ui-richtig");
-    } else if (!skipped) {
-      play("ui-falsch");
     }
     setStats({ correct: correctCount, total: stats.total + 1 });
     const nextTask = generateTask(rng, selected, level);

@@ -259,8 +259,21 @@ main:focus { outline: none; }
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--bg);
-  padding: 4rem 0 2rem;
+  padding: 6.5rem 0 2rem;
   font-size: 0.95rem;
+  position: relative;
+}
+/* Mustermarke „Wellenfeld“ als dezenter Streifen über dem Footer-Inhalt (rein dekorativ, liegt nicht hinter Text) */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4.5rem;
+  background: url("/media/approxon-mustermarke-kachel.svg") repeat-x 0 0.5rem / 96px 56px;
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  pointer-events: none;
 }
 .footer-grid {
   display: grid;
@@ -382,7 +395,9 @@ main:focus { outline: none; }
 }
 .pill-pro { background: var(--text); border-color: var(--text); color: var(--bg); }
 
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; max-width: 100%; position: relative; }
+.table-wrap code { overflow-wrap: anywhere; }
+.table-wrap td, .table-wrap th { overflow-wrap: break-word; hyphens: auto; }
 table {
   width: 100%;
   border-collapse: collapse;
@@ -728,6 +743,11 @@ fieldset { border: 1px solid var(--border-strong); border-radius: var(--radius);
 }
 .topic-option input { width: 20px; height: 20px; accent-color: var(--accent); }
 
+/* 6 Karten: 3 + 3 statt 4 + 2 (keine halb leere Reihe) */
+.feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1020px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .feature-grid { grid-template-columns: 1fr; } }
+
 .mode-cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .mode-card { display: flex; flex-direction: column; gap: 0.5rem; }
 .mode-card .btn { margin-top: auto; align-self: flex-start; }
@@ -772,7 +792,29 @@ fieldset { border: 1px solid var(--border-strong); border-radius: var(--radius);
 .swatches li { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
 .swatch { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border-strong); }
 
-audio { width: 100%; max-width: 420px; }
+/* Über uns: drei Marken nebeneinander */
+.brand-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.brand-grid > .card + .card { margin-top: 0; }
+@media (max-width: 1020px) { .brand-grid { grid-template-columns: 1fr; max-width: 40rem; } }
+.brand-card h3 { margin: 1.1rem 0 0.4rem; font-size: 1.15rem; }
+.brand-card p { margin: 0 0 0.8rem; font-size: 0.95rem; }
+.brand-card .wordmark-box { padding: 0 1.25rem; aspect-ratio: 16 / 9; }
+.brand-card .wordmark-box img { width: 100%; max-width: 240px; height: auto; }
+.brand-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.brand-card .swatches { font-family: var(--font-mono); font-size: 0.8rem; gap: 0.6rem; margin: 0; }
+.brand-card .swatch { width: 20px; height: 20px; border-radius: 6px; }
 .hero-logo { width: 48px; height: 48px; }
 .card + .card { margin-top: 1.25rem; }
 .grid > .card + .card,

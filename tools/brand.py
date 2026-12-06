@@ -1,7 +1,6 @@
 # Erzeugt alle Marken- und Bildmedien für Approxon (eigene Werke):
 # - Wortbildmarke (SVG, PNG), Bildzeichen/Favicon (SVG, PNG)
 # - Bewegungsmarke (MP4 + WebM + Poster)
-# - Bild "Teilchenspuren" (WebP + JPG)
 import math, os, random, subprocess, shutil, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from fontTools.ttLib import TTFont
@@ -196,39 +195,4 @@ shutil.copy(os.path.join(frames_dir, "f%03d.png" % (FRAMES - 1)), poster_path)
 Image.open(poster_path).save(os.path.join(OUT, "approxon-bewegungsmarke-poster.webp"), quality=85)
 Image.open(poster_path).convert("RGB").resize((1200, 675), Image.LANCZOS).save(os.path.join(OUT, "og-image.png"))
 
-# ---------- Bild: Teilchenspuren (Blasenkammer-Stil, prozedural) ----------
-random.seed(7)
-IW, IH = 1600, 900
-art = Image.new("RGB", (IW * 2, IH * 2), BG)
-layer = Image.new("RGB", art.size, (0, 0, 0))
-ld = ImageDraw.Draw(layer)
-origin = (IW * 0.38 * 2, IH * 0.55 * 2)
-for k in range(46):
-    ang = random.uniform(0, 2 * math.pi)
-    speed = random.uniform(6, 16)
-    curv = random.choice([-1, 1]) * random.uniform(0.004, 0.03)
-    decay = random.uniform(0.992, 0.999)
-    x, y = origin
-    col = lerp(TEAL, VIOLET, random.random())
-    width = random.choice([2, 3, 4, 5])
-    pts = [(x, y)]
-    for step in range(random.randint(120, 420)):
-        ang += curv
-        curv *= 1.004
-        speed *= decay
-        x += math.cos(ang) * speed
-        y += math.sin(ang) * speed
-        pts.append((x, y))
-        if speed < 1.2:
-            break
-    ld.line(pts, fill=col, width=width, joint="curve")
-glow = layer.filter(ImageFilter.GaussianBlur(14))
-art = Image.blend(art, glow, 0.5)
-art = Image.composite(layer, art, layer.convert("L").point(lambda v: 255 if v > 30 else 0))
-ad = ImageDraw.Draw(art)
-r = 14
-ad.ellipse([origin[0] - r, origin[1] - r, origin[0] + r, origin[1] + r], fill=TEXT)
-art = art.resize((IW, IH), Image.LANCZOS)
-art.save(os.path.join(OUT, "teilchenspuren.webp"), quality=84)
-art.save(os.path.join(OUT, "teilchenspuren.jpg"), quality=86)
 print("done", W)

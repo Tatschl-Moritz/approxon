@@ -394,7 +394,7 @@ const gleichungen = [
     const eq = "x^2" + term(p, "x") + term(qq, "") + " = 0";
     return task({
       question: "Gib die größere Lösung an",
-      tex: eq + R`, \quad x_{\max} = \;{?}`,
+      tex: eq + R`, \quad x_{\text{max}} = \;{?}`,
       spoken: "Quadratische Gleichung x Quadrat " + (p < 0 ? "minus " + -p : "plus " + p) + " x " + (qq < 0 ? "minus " + -qq : "plus " + qq) + " gleich 0. Gib die größere Lösung an.",
       hint: H("Satz von Vieta: Suche zwei Zahlen, deren Summe −p und deren Produkt q ist. Oder die p-q-Formel:", R`x_{1,2} = -\dfrac{p}{2} \pm \sqrt{\left(\dfrac{p}{2}\right)^2 - q}`),
       answer: r2,
@@ -402,7 +402,7 @@ const gleichungen = [
       solution: aligned([
         R`x_{1,2} &= -\dfrac{` + p + R`}{2} \pm \sqrt{\left(\dfrac{` + p + R`}{2}\right)^2 - (` + qq + ")}",
         R`&= ` + num(-p / 2) + R` \pm ` + num((r2 - r1) / 2),
-        R`x_{\max} &= ` + r2
+        R`x_{\text{max}} &= ` + r2
       ])
     });
   }),

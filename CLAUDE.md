@@ -45,7 +45,7 @@ Stand dieser Datei: 26.11.2026.
 |---|---|
 | 1 Barrierefreiheit | Technik war fertig: axe-Test (WCAG 2.2 AA) auf allen Seiten fehlerfrei, Desktop/375 px (Hell/Dunkel-Umschalter seit 30.11.2026 entfernt, nur noch ein Modus – **axe-Test nach der Farb-/Theme-Änderung noch nicht neu gelaufen, bitte vor Abgabe wiederholen**). **Barrierefreiheitserklärung fehlt** (`web/src/pages/Accessibility.jsx` ist Platzhalter). Gliederung nach § 4 WZG laut Folien. Manueller Test (Tastatur, WAVE, ggf. NVDA) macht der Nutzer. |
 | 2 Urheberrecht | Medien vorhanden (Bild, Video, Sounds, Schriften, Texte). **Seite „Medien & Lizenzen“ fehlt** (`Media.jsx` Platzhalter). |
-| 3 Marke | `About.jsx` fertig: Wortbildmarke, Klangmarke, Bewegungsmarke, Nizza-Klassen 9/41/42, Prüfung Wort/Bild/Farbe/Position/Form. **Offen:** TMview/EUIPO-Recherche durch den Nutzer (Platzhalter `company.trademarkCheck`); „Nizza 12. Ausgabe“ prüfen (vermutlich 13. Ausgabe seit 2026). |
+| 3 Marke | `About.jsx` fertig: Wortbildmarke, Mustermarke „Wellenfeld“ (statt Klangmarke, seit 06.12.2026 – keine Sounds mehr auf der Website), Bewegungsmarke, Nizza-Klassen 9/41/42, Prüfung Wort/Bild/Farbe/Position/Form. **Offen:** TMview/EUIPO-Recherche durch den Nutzer (Platzhalter `company.trademarkCheck`); „Nizza 12. Ausgabe“ prüfen (vermutlich 13. Ausgabe seit 2026). |
 | 4 Lizenz | `License.jsx` fertig (Werknutzungsbewilligung § 24 UrhG, § 40e UrhG, Haftung nach § 6 KSchG, FAGG-Rücktritt). **Mit neuem Umfang abgleichen** (Niveaus, E1, Lernen-Seite). |
 | 5 Datenschutz | Cookie-Banner + gemockte Webanalyse (Matomo, nur Konsole) vorhanden. **Datenschutzerklärung fehlt** (`Privacy.jsx` Platzhalter). |
 | 6 Gewerbe | Kontaktseite fertig (simuliertes Formular). **Impressum fehlt** (`Imprint.jsx` Platzhalter). Datenschutzhinweis am Kontaktformular ist ein TODO (gemeinsam formulieren). |
@@ -69,7 +69,7 @@ Stand dieser Datei: 26.11.2026.
   Löschen mehr, `deleteOldScores` wurde entfernt.
 - **Rate-Limit**: IP-Adressen nur im Arbeitsspeicher, 1 Minute (`@fastify/rate-limit`). Fastify-Request-Logs sind aus.
 - **Webserver-Logs** des echten Servers (nginx o. ä.) – mit dem Nutzer klären (Dauer, Inhalt).
-- **localStorage (technisch notwendig / Einstellungen)**, Präfix `approxon:`: `consent`, `sound`, `level`, `focus`,
+- **localStorage (technisch notwendig / Einstellungen)**, Präfix `approxon:`: `consent`, `level`, `focus`,
   `nickname`, `dailyDone-<niveau>-<bereich>`, `license` (Demo-Pro).
 - **Statistik (Einwilligung)**: gemockte Matomo-Analyse, nur nach Zustimmung im Banner (`web/src/lib/consent.js`).
 - **Kontaktformular** und **Shop-Kasse**: simuliert, Eingaben verlassen den Browser nicht – trotzdem typische Prozesse
@@ -78,10 +78,10 @@ Stand dieser Datei: 26.11.2026.
 
 ## Was auf die Seite „Medien & Lizenzen“ muss
 
-- Eigene Werke (erzeugt mit `tools/brand.py`, `tools/sound.py` – Skripte wurden mit KI geschrieben; Schöpferprinzip:
+- Eigene Werke (erzeugt mit `tools/brand.py`, Mustermarke-SVGs von Hand – Skripte wurden mit KI geschrieben; Schöpferprinzip:
   ehrlich formulieren, dass bei KI-Unterstützung der Werkschutz fraglich ist, fremde Rechte aber keine bestehen):
   Wortbildmarke (SVG), Bildzeichen/Favicon, Bewegungsmarke (MP4/WebM + Poster), Bild „Teilchenspuren“ (WebP/JPG),
-  Klangmarke (MP3/OGG), UI-Sounds `ui-richtig`/`ui-falsch`.
+  Mustermarke (`approxon-mustermarke.svg` + `-kachel.svg`, Kachel als Streifen im Footer). Sounds/Klangmarke am 06.12.2026 komplett entfernt.
 - Schriften (alle SIL Open Font License 1.1, lokal eingebunden): **Space Grotesk**, **Geist**, **Archivo** (breit, für
   die Startseiten-Überschrift), **JetBrains Mono**. Inter wurde entfernt.
 - Bibliotheken: React, React Router, Framer Motion, Vite (MIT), **lucide-react** (ISC), **KaTeX** (MIT; ob die KaTeX-Schriften
@@ -97,7 +97,7 @@ api/      Fastify 4 + better-sqlite3 (Ranking, Blitzrunde, Tageschallenge; Serve
 shared/   Aufgaben-Generator, von web UND api genutzt
           tasks.js (Niveaus, Bereiche, Themen, Templates), tasks-e1.js (Experimentalphysik 1),
           taskkit.js (Bausteine), tex.js (LaTeX-Formatierung), format.js, random.js
-tools/    brand.py, sound.py (Medien-Generatoren; brand.py läuft jetzt relativ zum Projekt, braucht
+tools/    brand.py (Medien-Generator; brand.py läuft jetzt relativ zum Projekt, braucht
           ein Python-venv mit fonttools+brotli+Pillow und ffmpeg, siehe Kommentare im Skript)
 tools/qa/ tasktest.mjs (Generator-Test), a11y.mjs (axe + Reflow in Chrome), db-memory.js (DB-Attrappe)
 ```

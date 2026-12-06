@@ -1,5 +1,6 @@
 // Barrierefreiheits- und Layout-Check mit axe-core in Chrome (headless).
 // Prüft jede Seite (nur ein Farbmodus, dunkel), Desktop (1440 px) und Handy (375 px):
+// zusätzlich 320 px (entspricht 400 % Zoom, WCAG 1.4.10).
 // WCAG 2.0/2.1/2.2 A+AA + Best Practices, und ob die Seite seitlich überläuft (Reflow).
 //
 // Vorbereitung (einmalig):   cd tools/qa && npm install
@@ -27,7 +28,7 @@ if (SHOTS) {
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
 let problems = 0;
 for (const p of paths) {
-  for (const vp of [{ w: 1440, h: 1000, n: "desktop" }, { w: 375, h: 800, n: "handy" }]) {
+  for (const vp of [{ w: 1440, h: 1000, n: "desktop" }, { w: 375, h: 800, n: "handy" }, { w: 320, h: 640, n: "320px" }]) {
     const page = await browser.newPage();
     await page.setViewport({ width: vp.w, height: vp.h });
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);

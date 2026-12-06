@@ -2,7 +2,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { startSession, sendAnswer, finishSession } from "../../lib/api.js";
 import { load, save } from "../../lib/storage.js";
-import { play } from "../../lib/sound.js";
 import TaskView from "./TaskView.jsx";
 import Feedback from "./Feedback.jsx";
 import { LEVELS, FOCUSES } from "@shared/tasks.js";
@@ -113,11 +112,6 @@ export default function RankedGame(props) {
     setBusy(true);
     try {
       const data = await sendAnswer(session.sessionId, value, skip);
-      if (data.correct) {
-        play("ui-richtig");
-      } else if (!skip) {
-        play("ui-falsch");
-      }
       let nextSpoken = null;
       if (data.next !== null) {
         nextSpoken = data.next.spoken;

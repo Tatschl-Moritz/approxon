@@ -163,10 +163,10 @@ export default function Contact() {
             onChange={function (e) { update("message", e.target.value); }} />
           {fieldError("message")}
         </div>
-        {/* TODO (gemeinsam): Datenschutzhinweis am Formular final formulieren */}
         <p className="hint" id="contact-privacy">
-          Wir verwenden deine Angaben nur, um deine Anfrage zu beantworten. Details findest du in der{" "}
-          <Link to="/datenschutz">Datenschutzerklärung</Link>.
+          Datenschutz: In dieser Demo wird nichts übertragen oder gespeichert. In echt würden wir Name, E-Mail-Adresse
+          und Nachricht nur verwenden, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und danach
+          löschen. Mehr dazu in Abschnitt 7 der <Link to="/datenschutz#kontaktformular">Datenschutzerklärung</Link>.
         </p>
         <button type="submit" className="btn btn-primary">Nachricht senden</button>
       </form>

@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import Logo from "./Logo.jsx";
 import CookieBanner from "./CookieBanner.jsx";
 import { resetConsent } from "../lib/consent.js";
+import { watchScrollableTables } from "../lib/scrollableTables.js";
 import { company } from "../data/company.js";
 
 const NAV = [
@@ -27,6 +28,14 @@ export default function Layout() {
     setMenuOpen(false);
     window.scrollTo(0, 0);
   }, [location.pathname]);
+
+  useEffect(function () {
+    const main = document.getElementById("inhalt");
+    if (main === null) {
+      return undefined;
+    }
+    return watchScrollableTables(main);
+  }, []);
 
   useEffect(function () {
     function onKey(e) {

@@ -41,7 +41,7 @@ export default function License() {
 
         <h2 id="produkt">2. Vertragsgegenstand</h2>
         <ul>
-          <li><strong>Approxon (gratis):</strong> Training, Blitzrunde, Tageschallenge und Ranking mit den Grundlagenthemen.</li>
+          <li><strong>Approxon (gratis):</strong> Training, Blitzrunde, Tageschallenge, Ranking und die Lernen-Seite mit allen Grundlagenthemen auf vier Niveaus (Einstieg, Matura, Uni, Experimentalphysik 1).</li>
           <li><strong>Approxon Pro (Einmalkauf):</strong> zusätzliche Themenpakete (derzeit Elektrodynamik, Thermodynamik, Quantenphysik) sowie künftige Pro-Themen ohne Aufpreis.</li>
         </ul>
         <p>
@@ -70,7 +70,7 @@ export default function License() {
         <h2 id="verboten">4. Was nicht erlaubt ist</h2>
         <ul>
           <li>den Lizenzschlüssel weiterzugeben, zu verkaufen, zu vermieten oder öffentlich zu teilen;</li>
-          <li>die Aufgabenbibliothek, Texte, Grafiken oder Sounds systematisch auszulesen („Scraping“), zu vervielfältigen oder in eigene Produkte zu übernehmen;</li>
+          <li>die Aufgabenbibliothek, Texte oder Grafiken systematisch auszulesen („Scraping“), zu vervielfältigen oder in eigene Produkte zu übernehmen;</li>
           <li>Bots, Skripte oder andere Automatisierung im Ranking einzusetzen oder Ergebnisse zu manipulieren;</li>
           <li>die Software zu dekompilieren oder zurückzuentwickeln, soweit dies nicht nach § 40e UrhG (Herstellung der Interoperabilität) zwingend erlaubt ist;</li>
           <li>Urheberrechts- und Markenhinweise zu entfernen oder zu verändern.</li>
@@ -79,9 +79,9 @@ export default function License() {
         <h2 id="rechte-firma">5. Rechte, die bei Approxon Labs bleiben</h2>
         <p>Mit dem Kauf erwirbst du <strong>kein Eigentum</strong> an der Software. Bei der {company.name} verbleiben insbesondere:</p>
         <ul>
-          <li>alle <strong>Urheber- und Werknutzungsrechte</strong> am Quellcode, an der Benutzeroberfläche, den Texten, Grafiken, Animationen und Sounds (UrhG);</li>
+          <li>alle <strong>Urheber- und Werknutzungsrechte</strong> am Quellcode, an der Benutzeroberfläche, den Texten, Grafiken und Animationen (UrhG);</li>
           <li>das <strong>Schutzrecht des Datenbankherstellers</strong> an der Aufgabenbibliothek (§§ 76c ff. UrhG);</li>
-          <li>die Rechte an den <strong>Marken</strong> „Approxon“ (Wortbildmarke, Klangmarke und Bewegungsmarke) sowie am Unternehmenskennzeichen;</li>
+          <li>die Rechte an den <strong>Marken</strong> „Approxon“ (Wortbildmarke, Mustermarke und Bewegungsmarke) sowie am Unternehmenskennzeichen;</li>
           <li>das Recht, Approxon weiterzuentwickeln, Funktionen zu ändern und neue Inhalte hinzuzufügen. Bereits gekaufte Pro-Themen nehmen wir dir nicht weg;</li>
           <li>das Recht, Ranking-Einträge zu entfernen, die gegen Punkt 4 oder Punkt 6 verstoßen.</li>
         </ul>

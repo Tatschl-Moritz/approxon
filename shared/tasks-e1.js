@@ -236,7 +236,7 @@ const kinematik = [
     const s2 = { 30: 0.25, 45: 0.5, 90: 1 }[alpha];
     return formulaTask({
       question: "Maximale Steighöhe beim schiefen Wurf (g ≈ 10 m/s²)",
-      symbol: R`h_{\max}`, formula: R`\dfrac{v_0^2 \sin^2\alpha}{2g}`,
+      symbol: R`h_{\text{max}}`, formula: R`\dfrac{v_0^2 \sin^2\alpha}{2g}`,
       sub: R`\dfrac{\left(` + q(v0, "m/s") + R`\right)^2 \cdot \sin^2(` + alpha + R`^{\circ})}{2 \cdot 10\,\mathrm{m/s^2}}`,
       steps: [R`= \dfrac{` + v0 * v0 + R` \cdot ` + num(s2) + R`}{20}\,\mathrm{m}`],
       answer: (v0 * v0 * s2) / (2 * G), unit: "m", tolerance: REL(0.02),
@@ -746,7 +746,7 @@ const waerme = [
     const item = pick(rng, [[5800, "Sonnenoberfläche"], [3000, "Glühdraht"], [310, "menschlicher Körper"], [2.7, "kosmische Hintergrundstrahlung"]]);
     return formulaTask({
       question: "Wiensches Verschiebungsgesetz: Wellenlänge des Strahlungsmaximums (" + item[1] + ", " + de(item[0]) + " K)",
-      symbol: R`\lambda_{\max}`, formula: R`\dfrac{b}{T}`,
+      symbol: R`\lambda_{\text{max}}`, formula: R`\dfrac{b}{T}`,
       sub: R`\dfrac{2{,}9 \cdot 10^{-3}\,\mathrm{m\,K}}{` + q(item[0], "K") + "}",
       answer: 2.9e-3 / item[0], unit: "m", tolerance: REL(0.03),
       spoken: "Wellenlänge des Strahlungsmaximums bei " + de(item[0]) + " Kelvin",

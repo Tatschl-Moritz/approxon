@@ -103,7 +103,7 @@ export default function Home() {
 
       <p className="section-label" aria-hidden="true">02 — Warum Approxon</p>
       <h2 className="visually-hidden">Warum Approxon?</h2>
-      <div className="grid">
+      <div className="grid feature-grid">
         {FEATURES.map(function (f, i) {
           const Icon = f.icon;
           return (
@@ -123,7 +123,7 @@ export default function Home() {
           <div className="card">
             <h3>Approxon (gratis)</h3>
             <ul>
-              <li>6 Themen: Zehnerpotenzen, Einheiten, Formeln, Konstanten, Abschätzen, Mathe-Basics</li>
+              <li>Alle Grundthemen – vom Kopfrechnen bis zur Experimentalphysik, auf vier Niveaus</li>
               <li>Training, Blitzrunde und Tageschallenge</li>
               <li>Teilnahme am Ranking</li>
             </ul>

@@ -5,7 +5,6 @@ import Page from "../components/Page.jsx";
 import TrainingGame from "../components/game/TrainingGame.jsx";
 import RankedGame from "../components/game/RankedGame.jsx";
 import ChoicePicker from "../components/game/ChoicePicker.jsx";
-import { soundEnabled, setSoundEnabled } from "../lib/sound.js";
 import { load, save } from "../lib/storage.js";
 import { LEVELS, DEFAULT_LEVEL, normalizeLevel, FOCUSES, DEFAULT_FOCUS, normalizeFocus } from "@shared/tasks.js";
 
@@ -34,7 +33,6 @@ export default function Play() {
   const [mode, setMode] = useState(null);
   const [level, setLevelState] = useState(normalizeLevel(load("level", DEFAULT_LEVEL)));
   const [focus, setFocusState] = useState(normalizeFocus(load("focus", DEFAULT_FOCUS)));
-  const [sound, setSound] = useState(soundEnabled());
 
   function back() {
     setMode(null);
@@ -90,18 +88,6 @@ export default function Play() {
       eyebrow="Spielmodi"
       lead="Wähle Niveau, Bereich und Spielart. Antworten darfst du mit Komma oder Punkt eingeben, Zehnerpotenzen als 3e8 oder 3*10^8."
     >
-      <div className="checkbox" style={{ margin: "0 0 1.5rem" }}>
-        <input
-          type="checkbox"
-          id="sound-toggle"
-          checked={sound}
-          onChange={function (e) {
-            setSound(e.target.checked);
-            setSoundEnabled(e.target.checked);
-          }}
-        />
-        <label htmlFor="sound-toggle">Soundeffekte bei richtigen und falschen Antworten (standardmäßig aus)</label>
-      </div>
       {content}
     </Page>
   );

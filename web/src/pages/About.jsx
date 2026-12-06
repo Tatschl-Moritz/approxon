@@ -3,14 +3,19 @@ import Page from "../components/Page.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { company } from "../data/company.js";
 
-const TEAM = [
-  { initials: "MT", name: "Moritz Tatschl", role: "Gründer, Entwicklung, Design & Geschäftsführung" }
-];
-
 const NICE = [
   { cls: "9", text: "Herunterladbare und aufgezeichnete Software; Lernsoftware; Spielsoftware; herunterladbare Apps." },
   { cls: "41", text: "Erziehung und Ausbildung; Bereitstellung von Online-Lernangeboten und Online-Spielen; Durchführung von Wettbewerben (Ranking, Tageschallenge)." },
   { cls: "42", text: "Software as a Service (SaaS); Bereitstellung von nicht herunterladbarer Online-Software; Hosting der Lernplattform." }
+];
+
+const CHECKS = [
+  { what: "Wortwahl", how: "„Approxon“ ist ein Fantasiewort. Ähnliche Namen wie „Aproxy“ (Proxy-Software) oder „Aproxen“ (Arzneimittel, Klasse 5) unterscheiden sich in Klang, Bedeutung und Branche." },
+  { what: "Bildwahl", how: "Das Zeichen ≈ ist ein allgemeines mathematisches Symbol. Geschützt ist nur unsere eigene Gestaltung aus Wellen und Punkt. Keine Atome, Glühbirnen oder Gehirne, wie sie bei Lern-Apps üblich sind." },
+  { what: "Farbwahl", how: "Nur eine Farbe (Butter-Gelb auf Schwarz). Farben bekannter Lern-Apps (sattes Grün, Türkis-Violett, kräftiges Rot) haben wir bewusst vermieden." },
+  { what: "Positionswahl", how: "Keine Positionsmarke. Das Logo steht nicht an Stellen, die für andere Marken typisch sind." },
+  { what: "Formwahl", how: "Wellen und Kreise sind gestalterisch frei. Wir übernehmen keine typischen Formen anderer Marken, etwa Maskottchen." },
+  { what: "Muster & Bewegung", how: "Muster und Animation sind selbst gestaltet und ahmen keine bekannten Muster oder Intros nach." }
 ];
 
 export default function About() {
@@ -19,137 +24,72 @@ export default function About() {
       title="Über uns & unsere Marken"
       heading="Über uns"
       eyebrow="Approxon Labs"
-      lead="Wir sind ein kleines Wiener Start-up aus dem Umfeld der TU Wien. Unsere Mission: Physik soll sich im Kopf anfühlen, nicht im Taschenrechner."
+      lead="Physik soll sich im Kopf anfühlen, nicht im Taschenrechner."
     >
       <div className="prose">
-        <h2>Unsere Geschichte</h2>
         <p>
-          Approxon entstand {company.founded} aus einer einfachen Beobachtung im Studium: In Physik-Prüfungen
-          scheitert man selten an der Formel, sondern an der Größenordnung. Wer schnell abschätzen kann, ob ein
-          Ergebnis 10⁻³ oder 10³ sein muss, findet Fehler sofort. Genau das trainieren wir – spielerisch,
-          fair und ohne Abo.
-        </p>
-        <p>
-          Der Name verbindet „approx“ (≈, ungefähr) mit der Endung „-on“ von Teilchen wie Photon,
-          Elektron oder Gluon: <strong>Approxon ist das Teilchen des Abschätzens.</strong>
+          {company.name} ist eine Ein-Personen-Firma aus {company.city}, gegründet {company.founded} von {company.ceo}.
+          Der Name verbindet „approx“ (≈, ungefähr) mit der Endung „-on“ von Teilchen wie Photon oder Elektron:
+          <strong> Approxon ist das Teilchen des Abschätzens.</strong>
         </p>
       </div>
 
-      <figure className="brand-figure" style={{ margin: "2rem 0" }}>
-        <picture>
-          <source srcSet="/media/teilchenspuren.webp" type="image/webp" />
-          <img
-            src="/media/teilchenspuren.jpg"
-            width="1600"
-            height="900"
-            loading="lazy"
-            alt="Abstrakte Grafik: Von einem hellen Punkt gehen viele gekrümmte und spiralförmige Linien in Butter-Gelb aus, wie Teilchenspuren in einer Blasenkammer."
-          />
-        </picture>
-        <figcaption>„Teilchenspuren“ – prozedural erzeugte Grafik, eigenes Werk von Approxon Labs.</figcaption>
-      </figure>
-
-      <h2>Team</h2>
-      <p className="muted">Ein-Personen-Firma, Sitz in {company.city}.</p>
-      <ul className="grid" style={{ listStyle: "none", padding: 0 }}>
-        {TEAM.map(function (p) {
-          return (
-            <li key={p.name} className="card" style={{ display: "flex", gap: "1rem", alignItems: "center", margin: 0 }}>
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 52, height: 52, borderRadius: "50%", display: "grid", placeItems: "center", flex: "none",
-                  background: "var(--accent)", color: "var(--on-accent)",
-                  fontFamily: "var(--font-display)", fontWeight: 700
-                }}
-              >
-                {p.initials}
-              </span>
-              <span><strong>{p.name}</strong><br /><span className="muted">{p.role}</span></span>
-            </li>
-          );
-        })}
-      </ul>
-
-      <h2 id="marken">Unsere Marken</h2>
-      <p className="prose">
-        Approxon verwendet drei unterschiedliche Markenformen. Alle drei basieren auf derselben Idee:
-        <strong> zwei fast gleiche Dinge, die zusammen etwas Neues ergeben</strong> – wie das Zeichen ≈.
+      <p className="section-label" aria-hidden="true">01 — Marken</p>
+      <h2 id="marken" style={{ marginTop: 0 }}>Unsere drei Marken</h2>
+      <p className="prose muted">
+        Alle drei beruhen auf derselben Idee: zwei fast gleiche Wellen (≈) und ein Teilchen.
       </p>
 
-      <Reveal className="card">
-        <h3>1. Wortbildmarke „approxon“</h3>
-        <div className="grid" style={{ alignItems: "center" }}>
+      <div className="brand-grid">
+        <Reveal className="card brand-card">
           <div className="wordmark-box">
-            <img src="/media/approxon-wortbildmarke.svg" alt="Wortbildmarke: zwei geschwungene Linien in Butter-Gelb mit einem gelben Punkt am Ende der oberen Linie, daneben der Schriftzug approxon in Kleinbuchstaben." width="264" height="64" style={{ width: "100%", maxWidth: "340px", height: "auto" }} />
+            <img src="/media/approxon-wortbildmarke.svg" alt="Wortbildmarke: zwei geschwungene Linien in Butter-Gelb mit einem gelben Punkt am Ende der oberen Linie, daneben der Schriftzug approxon in Kleinbuchstaben." width="264" height="64" />
           </div>
-          <div className="wordmark-box light">
-            <img src="/media/approxon-wortbildmarke-hell.svg" alt="Dieselbe Wortbildmarke auf hellem Hintergrund mit dunklem Schriftzug." width="264" height="64" style={{ width: "100%", maxWidth: "340px", height: "auto" }} />
-          </div>
-        </div>
-        <h4>Bedeutung</h4>
-        <ul>
-          <li><strong>Bildzeichen:</strong> Die zwei Wellen bilden das Ungefähr-Zeichen ≈. Gleichzeitig sind sie Wellen wie in der Physik (Schwingung, Welle-Teilchen-Dualismus).</li>
-          <li><strong>Der Punkt:</strong> ein Teilchen, das auf der Welle reitet – das „-on“ im Namen.</li>
-          <li><strong>Farbe:</strong> ein einziges warmes Butter-Gelb statt eines Verlaufs – bewusst reduziert, hoher Kontrast auf dunklem Grund, ruhig statt grell.</li>
-          <li><strong>Schriftzug:</strong> Space Grotesk in Kleinbuchstaben, technisch und freundlich zugleich.</li>
-        </ul>
-        <ul className="swatches" aria-label="Markenfarben">
-          <li><span className="swatch" style={{ background: "#f0dc8c" }} aria-hidden="true" /> Butter-Gelb #F0DC8C</li>
-          <li><span className="swatch" style={{ background: "#0f0e0c" }} aria-hidden="true" /> Schwarz #0F0E0C</li>
-          <li><span className="swatch" style={{ background: "#ede8df" }} aria-hidden="true" /> Creme #EDE8DF</li>
-        </ul>
-      </Reveal>
+          <h3>Wortbildmarke</h3>
+          <p className="muted">
+            Die zwei Wellen bilden das Zeichen ≈ und stehen zugleich für Schwingungen in der Physik. Der Punkt ist
+            das Teilchen, das „-on“. Schrift: Space Grotesk in Kleinbuchstaben.
+          </p>
+          <ul className="swatches" aria-label="Markenfarben">
+            <li><span className="swatch" style={{ background: "#f0dc8c" }} aria-hidden="true" /> #F0DC8C</li>
+            <li><span className="swatch" style={{ background: "#0f0e0c" }} aria-hidden="true" /> #0F0E0C</li>
+            <li><span className="swatch" style={{ background: "#ede8df" }} aria-hidden="true" /> #EDE8DF</li>
+          </ul>
+        </Reveal>
 
-      <Reveal className="card">
-        <h3>2. Klangmarke „Schwebung“</h3>
-        <audio controls preload="none" aria-describedby="klang-desc">
-          <source src="/media/approxon-klangmarke.ogg" type="audio/ogg" />
-          <source src="/media/approxon-klangmarke.mp3" type="audio/mpeg" />
-          Dein Browser kann die Klangmarke nicht abspielen. <a href="/media/approxon-klangmarke.mp3">MP3 herunterladen</a>.
-        </audio>
-        <p id="klang-desc">
-          <strong>Textbeschreibung:</strong> Drei kurze, helle Töne steigen auf (D – Fis – A, ein D-Dur-Dreiklang).
-          Der letzte Ton klingt als zwei fast gleich hohe Töne (880 Hz und 884 Hz) weiter. Man hört ein
-          leichtes Pulsieren, das langsamer wird und in einem reinen Ton endet. Dauer: etwa 2,5 Sekunden.
-        </p>
-        <h4>Bedeutung</h4>
-        <p>
-          Zwei fast gleiche Frequenzen überlagern sich zu einer <strong>Schwebung</strong> – ein klassisches
-          Physikphänomen. Hörbar wird so das „≈“: Zwei Werte, die ungefähr gleich sind, finden zueinander.
-          Der aufsteigende Dreiklang steht für Fortschritt beim Lernen.
-        </p>
-      </Reveal>
+        <Reveal className="card brand-card" delay={0.05}>
+          <img className="brand-media" src="/media/approxon-mustermarke.svg" alt="Mustermarke: viele kleine Ungefähr-Zeichen mit Punkt in Butter-Gelb, in versetzten Reihen regelmäßig wiederholt, auf schwarzem Grund." width="576" height="224" />
+          <h3>Mustermarke „Wellenfeld“</h3>
+          <p className="muted">
+            Das Bildzeichen in kleinen, versetzten Reihen regelmäßig wiederholt, wie ein Feld aus Wellen. Wir
+            verwenden es als Hintergrund, auf dieser Website etwa dezent im Fußbereich.
+          </p>
+        </Reveal>
 
-      <Reveal className="card">
-        <h3>3. Bewegungsmarke „Teilchen auf der Welle“</h3>
-        <figure className="brand-figure">
-          <video controls preload="metadata" poster="/media/approxon-bewegungsmarke-poster.webp" width="1280" height="720" aria-describedby="bewegung-desc" muted playsInline>
-            <source src="/media/approxon-bewegungsmarke.webm" type="video/webm" />
-            <source src="/media/approxon-bewegungsmarke.mp4" type="video/mp4" />
-            Dein Browser kann das Video nicht abspielen. <a href="/media/approxon-bewegungsmarke.mp4">MP4 herunterladen</a>.
-          </video>
-          <figcaption id="bewegung-desc">
-            <strong>Textbeschreibung (Video ohne Ton, 3,2 Sekunden):</strong> Auf schwarzem Grund zeichnen sich zwei
-            Wellenlinien in Butter-Gelb von links nach rechts. Am Ende der oberen Welle springt ein gelber Punkt
-            federnd ins Bild. Danach erscheint Buchstabe für Buchstabe der Schriftzug „approxon“.
-          </figcaption>
-        </figure>
-        <h4>Bedeutung</h4>
-        <p>
-          Die Bewegung erzählt die Marke: Erst entsteht die Welle (das Ungefähre), dann taucht das Teilchen auf
-          (das konkrete Ergebnis). Die Animation wird als Intro in der App und in Videos verwendet. Auf der
-          Website läuft sie nur auf Klick – automatische Bewegung kann ablenken.
-        </p>
-      </Reveal>
+        <Reveal className="card brand-card" delay={0.1}>
+          <figure className="brand-figure">
+            <video controls preload="metadata" poster="/media/approxon-bewegungsmarke-poster.webp" width="1280" height="720" aria-describedby="bewegung-desc" muted playsInline>
+              <source src="/media/approxon-bewegungsmarke.webm" type="video/webm" />
+              <source src="/media/approxon-bewegungsmarke.mp4" type="video/mp4" />
+              Dein Browser kann das Video nicht abspielen. <a href="/media/approxon-bewegungsmarke.mp4">MP4 herunterladen</a>.
+            </video>
+            <figcaption id="bewegung-desc">
+              Video ohne Ton, 3,2 Sekunden: Zwei gelbe Wellen zeichnen sich von links nach rechts, am Ende der
+              oberen springt ein Punkt ins Bild, dann erscheint Buchstabe für Buchstabe „approxon“.
+            </figcaption>
+          </figure>
+          <h3>Bewegungsmarke</h3>
+          <p className="muted">
+            Erst entsteht die Welle (das Ungefähre), dann das Teilchen (das Ergebnis). Läuft nur auf Klick.
+          </p>
+        </Reveal>
+      </div>
 
-      <h2 id="nizza">Nizza-Klassifikation</h2>
-      <p className="prose">
-        Alle drei Marken würden wir für dieselben Waren und Dienstleistungen anmelden (Nizza-Klassifikation, 12. Ausgabe):
-      </p>
+      <p className="section-label" aria-hidden="true">02 — Nizza-Klassen</p>
+      <h2 id="nizza" style={{ marginTop: 0 }}>Nizza-Klassifikation</h2>
       <div className="table-wrap">
         <table>
-          <caption>Klassen für Wortbildmarke, Klangmarke und Bewegungsmarke</caption>
+          <caption>Klassen für alle drei Marken (aktuell gültige Fassung der Nizza-Klassifikation)</caption>
           <thead><tr><th scope="col">Klasse</th><th scope="col">Waren / Dienstleistungen</th></tr></thead>
           <tbody>
             {NICE.map(function (n) {
@@ -159,48 +99,31 @@ export default function About() {
         </table>
       </div>
 
-      <h2 id="markenrecherche">Wie wir Markenrechtsverletzungen vermeiden</h2>
+      <p className="section-label" aria-hidden="true">03 — Markenrecht</p>
+      <h2 id="markenrecherche" style={{ marginTop: 0 }}>Keine fremden Marken verletzen</h2>
       <div className="prose">
-        <h3>Recherche</h3>
         <p>
-          Wir haben „Approxon“ sowie ähnliche Schreibweisen („Aproxon“, „Approx*“) in TMview, EUIPO eSearch und
-          WIPO Madrid Monitor gesucht, gefiltert auf die Klassen 9, 41 und 42. {company.trademarkCheck}
-        </p>
-        <h3>Was wir geprüft haben</h3>
-        <ul>
-          <li>
-            <strong>Wortwahl:</strong> „Approxon“ ist ein Fantasiewort und deshalb gut unterscheidbar.
-            Ähnlich klingende Namen haben wir verglichen: „Aproxy“ (Proxy-Software) unterscheidet sich in
-            Endung, Klang und Bedeutung; „Aproxen“ ist ein Arzneimittel in Klasse 5, also eine ganz andere Branche.
-            Mit Doppel-p ist der Abstand zu beiden größer.
-          </li>
-          <li>
-            <strong>Bildwahl:</strong> Das ≈-Zeichen ist ein allgemeines mathematisches Symbol. Geschützt ist nur unsere
-            konkrete Gestaltung aus Wellen und Teilchen. Wir verwenden keine Atom-Symbole, Glühbirnen oder Gehirne,
-            wie sie bei Lern-Apps verbreitet sind.
-          </li>
-          <li>
-            <strong>Farbwahl:</strong> Wir nutzen bewusst nur eine einzige Farbe (Butter-Gelb auf Schwarz) statt eines
-            Verlaufs oder mehrerer Akzentfarben. Einzelne Farben bekannter Lern-Apps (z. B. ein sattes Grün, eine
-            Türkis-Violett-Kombination oder ein kräftiges Rot) haben wir bewusst nicht gewählt.
-          </li>
-          <li>
-            <strong>Positionswahl:</strong> Wir setzen keine Positionsmarke ein und platzieren das Logo nicht an
-            Stellen, die für andere Marken typisch sind.
-          </li>
-          <li>
-            <strong>Formwahl:</strong> Runde Wellen und ein Kreis sind gestalterisch frei. Wir übernehmen keine
-            charakteristischen Formen anderer Marken (z. B. Maskottchen-Figuren).
-          </li>
-          <li>
-            <strong>Klang & Bewegung:</strong> Die Klangmarke ist selbst komponiert und synthetisch erzeugt.
-            Sie zitiert keine bekannten Jingles. Die Bewegungsmarke ist eine eigene Animation.
-          </li>
-        </ul>
-        <p>
-          Mehr zu Herkunft und Lizenzen aller Medien findest du unter <Link to="/medien">Medien & Lizenzen</Link>.
+          <strong>Recherche am 06.12.2026</strong> in EUIPO eSearch plus („Approxon“, „Aproxon“, „Approx*“) und
+          WIPO Madrid Monitor („Approxon“). Für „Approxon“ und „Aproxon“ gab es keine Treffer. „Approx*“ ergab vier
+          Marken: drei für ganz andere Waren (Klassen 1, 5, 10, 30), die vierte („APPROX“, Klassen 9 und 16) wurde
+          zurückgewiesen. TMview und see.ip waren nicht erreichbar, diese Suche holen wir vor einer echten
+          Anmeldung nach.
         </p>
       </div>
+      <div className="table-wrap">
+        <table>
+          <caption>Was wir bei der Gestaltung geprüft haben</caption>
+          <thead><tr><th scope="col">Kriterium</th><th scope="col">Prüfung</th></tr></thead>
+          <tbody>
+            {CHECKS.map(function (c) {
+              return <tr key={c.what}><th scope="row">{c.what}</th><td>{c.how}</td></tr>;
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted">
+        Herkunft und Lizenzen aller Medien: <Link to="/medien">Medien & Lizenzen</Link>.
+      </p>
     </Page>
   );
 }

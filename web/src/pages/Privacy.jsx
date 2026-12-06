@@ -100,10 +100,60 @@ export default function Privacy() {
         </p>
 
         <h2 id="localstorage">5. Lokale Speicherung im Browser</h2>
-        <p>Inhalt folgt.</p>
+        <p>
+          Approxon setzt <strong>keine Cookies</strong>. Einige Einstellungen speichern wir aber im lokalen
+          Speicher deines Browsers („localStorage“). Diese Daten bleiben auf deinem Gerät, werden nicht an
+          unseren Server übertragen und wir können sie nicht auslesen. Rechtlich gilt für diese Speicherung
+          dasselbe wie für Cookies (§ 165 Abs. 3 TKG 2021).
+        </p>
+        <div className="table-wrap">
+          <table>
+            <caption>Einträge im lokalen Speicher (alle mit dem Präfix „approxon:“)</caption>
+            <thead>
+              <tr><th scope="col">Eintrag</th><th scope="col">Zweck</th><th scope="col">Wann gesetzt</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>consent</code></th><td>Deine Auswahl im Datenschutz-Banner, damit wir nicht bei jedem Besuch erneut fragen</td><td>Sobald du im Banner wählst</td></tr>
+              <tr><th scope="row"><code>level</code>, <code>focus</code></th><td>Zuletzt gewähltes Niveau und gewählter Bereich</td><td>Wenn du sie unter „Spielen“ änderst</td></tr>
+              <tr><th scope="row"><code>nickname</code></th><td>Dein Nickname, damit du ihn beim nächsten Ranking-Eintrag nicht neu tippen musst</td><td>Wenn du ein Ergebnis einträgst</td></tr>
+              <tr><th scope="row"><code>dailyDone-…</code></th><td>Merkt sich, dass du die heutige Tageschallenge (je Niveau und Bereich) schon gespielt hast</td><td>Nach einer Tageschallenge</td></tr>
+              <tr><th scope="row"><code>license</code></th><td>Simulierter Lizenzschlüssel von Approxon Pro (Demo)</td><td>Nach einem simulierten Kauf</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Alle diese Einträge sind <strong>technisch notwendig</strong> für Funktionen, die du selbst ausdrücklich
+          nutzt. Dafür ist keine Einwilligung nötig (§ 165 Abs. 3 TKG 2021). Rechtsgrundlage für die damit
+          verbundene Verarbeitung ist Art. 6 Abs. 1 lit. b bzw. f DSGVO.
+        </p>
+        <p>
+          <strong>Speicherdauer und Löschen:</strong> Die Einträge bleiben, bis du sie löschst. Das geht jederzeit
+          über die Browser-Einstellungen („Websitedaten löschen“). Die Auswahl im Datenschutz-Banner kannst du
+          zusätzlich über „Cookie-Einstellungen“ unten auf jeder Seite zurücksetzen.
+        </p>
 
         <h2 id="statistik">6. Statistik/Analyse und Cookies</h2>
-        <p>Inhalt folgt.</p>
+        <p>
+          Beim ersten Besuch fragt dich ein Banner, ob wir die Nutzung der Website statistisch auswerten dürfen.
+          „Nur notwendige“ und „Alle akzeptieren“ sind gleich gut erreichbar, nichts ist vorausgewählt.
+        </p>
+        <p>
+          <strong>Im Studienprojekt ist die Statistik nur simuliert:</strong> Auch wenn du zustimmst, wird nichts an
+          einen Server übertragen. Der Aufruf erscheint lediglich in der Entwicklerkonsole deines Browsers, um den
+          Ablauf zu zeigen.
+        </p>
+        <p>
+          In einer echten Produktivversion würden wir dafür ein <strong>selbst gehostetes Matomo</strong> auf unserem
+          eigenen Server in der EU einsetzen, ohne Weitergabe an Dritte. Verarbeitet würden: aufgerufene Seiten,
+          Zeitpunkt, Browser-Typ und Bildschirmgröße sowie die IP-Adresse in gekürzter Form (die letzten zwei Bytes
+          entfernt), damit kein Personenbezug zu dir hergestellt werden kann. Zweck wäre, zu verstehen, welche
+          Seiten und Spielmodi genutzt werden, um Approxon zu verbessern. Speicherdauer: 14 Monate.
+        </p>
+        <p>
+          Rechtsgrundlage ist deine <strong>Einwilligung</strong> (Art. 6 Abs. 1 lit. a DSGVO, § 165 Abs. 3 TKG 2021).
+          Ohne Einwilligung findet keine Statistik statt. Du kannst die Einwilligung jederzeit mit Wirkung für die
+          Zukunft widerrufen – über „Cookie-Einstellungen“ unten auf jeder Seite (Art. 7 Abs. 3 DSGVO).
+        </p>
 
         <h2 id="kontaktformular">7. Kontaktformular</h2>
         <p>

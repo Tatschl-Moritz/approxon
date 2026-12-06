@@ -154,7 +154,7 @@ export default function Shop() {
           <h2 id="p-free" style={{ marginTop: 0 }}>Approxon</h2>
           <p style={{ fontSize: "2rem", fontFamily: "var(--font-display)", margin: "0 0 0.5rem" }}>0 €</p>
           <ul>
-            <li>6 Grundlagenthemen</li>
+            <li>Alle Grundthemen auf vier Niveaus</li>
             <li>Training, Blitzrunde, Tageschallenge</li>
             <li>Ranking</li>
           </ul>

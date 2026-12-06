@@ -202,7 +202,7 @@ export const SECTIONS = [
           item("Lageenergie", R`E_{\mathrm{pot}} = m g h`, "", MUE),
           item("Gleichmäßig beschleunigt", R`v = a t, \qquad s = \tfrac{1}{2} a t^2, \qquad v^2 = 2 a s`, "Aus der Ruhe gestartet.", MUE, "kinematik bremsweg freier fall"),
           item("Freier Fall", R`v = \sqrt{2 g h}, \qquad t = \sqrt{\dfrac{2h}{g}}`, "", MUE),
-          item("Schiefer Wurf", R`w = \dfrac{v_0^2 \sin(2\alpha)}{g}, \qquad h_{\max} = \dfrac{v_0^2 \sin^2\alpha}{2g}`, "Start und Landung auf gleicher Höhe, ohne Luftwiderstand.", E1, "kinematik"),
+          item("Schiefer Wurf", R`w = \dfrac{v_0^2 \sin(2\alpha)}{g}, \qquad h_{\text{max}} = \dfrac{v_0^2 \sin^2\alpha}{2g}`, "Start und Landung auf gleicher Höhe, ohne Luftwiderstand.", E1, "kinematik"),
           item("Kreisbewegung", R`a_{\mathrm{z}} = \dfrac{v^2}{r} = \omega^2 r, \qquad \omega = 2\pi f = \dfrac{2\pi}{T}`, "", UE),
           item("Reibung", R`F_{\mathrm{R}} = \mu F_{\mathrm{N}}`, "", E1),
           item("Kraftstoß", R`\bar{F} = \dfrac{\Delta p}{\Delta t}`, "", E1, "impuls"),
@@ -279,7 +279,7 @@ export const SECTIONS = [
           item("Adiabate", R`T V^{\gamma - 1} = \text{const.}, \quad p V^{\gamma} = \text{const.}`, "Luft: γ ≈ 1,4.", E1),
           item("Teilchengeschwindigkeit", R`v_{\mathrm{rms}} = \sqrt{\dfrac{3 R T}{M}}`, "", E1, "gastheorie"),
           item("Entropie", R`\Delta S = \dfrac{Q}{T}`, "Bei konstanter Temperatur.", E1),
-          item("Strahlung", R`P = \sigma A T^4, \qquad \lambda_{\max} = \dfrac{b}{T}`, "Stefan-Boltzmann und Wien.", UE)
+          item("Strahlung", R`P = \sigma A T^4, \qquad \lambda_{\text{max}} = \dfrac{b}{T}`, "Stefan-Boltzmann und Wien.", UE)
         ]
       },
       {
