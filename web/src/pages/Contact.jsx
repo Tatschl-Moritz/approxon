@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import Page from "../components/Page.jsx";
 import { company } from "../data/company.js";
 
@@ -195,24 +195,11 @@ export default function Contact() {
               <Mail aria-hidden="true" size={20} style={{ flex: "none", marginTop: "0.25rem" }} />
               <span>E-Mail: <a href={"mailto:" + company.email}>{company.email}</a></span>
             </p>
-            <p style={{ display: "flex", gap: "0.6rem" }}>
-              <Phone aria-hidden="true" size={20} style={{ flex: "none", marginTop: "0.25rem" }} />
-              <span>Telefon: <a href={"tel:" + company.phoneHref}>{company.phone}</a> (Mo–Fr, 9–16 Uhr)</span>
-            </p>
           </address>
-          <h3>Spezielle Anliegen</h3>
-          <dl className="facts">
-            <dt>Support & Pro</dt>
-            <dd><a href={"mailto:" + company.supportEmail}>{company.supportEmail}</a></dd>
-            <dt>Datenschutz</dt>
-            <dd><a href={"mailto:" + company.privacyEmail}>{company.privacyEmail}</a></dd>
-            <dt>Barrierefreiheit</dt>
-            <dd><a href={"mailto:" + company.accessibilityEmail}>{company.accessibilityEmail}</a></dd>
-            <dt>Beschwerden</dt>
-            <dd><a href={"mailto:" + company.complaintsEmail}>{company.complaintsEmail}</a></dd>
-          </dl>
           <p className="hint" style={{ marginTop: "1rem" }}>
-            Alle Unternehmensangaben findest du im <Link to="/impressum">Impressum</Link>.
+            Approxon ist eine Ein-Personen-Firma – egal ob Support, Pro-Lizenz, Datenschutz,
+            Barrierefreiheit oder Beschwerde: eine einzige Adresse für alles. Alle Unternehmensangaben
+            findest du im <Link to="/impressum">Impressum</Link>.
           </p>
         </section>
 

@@ -31,7 +31,7 @@ export default function TeX(props) {
       return undefined;
     }
     function check() {
-      setScrollable(el.scrollWidth > el.clientWidth + 1);
+      setScrollable(el.scrollWidth > el.clientWidth);
     }
     check();
     // Container UND Formelinhalt beobachten: Die Formel wird breiter,

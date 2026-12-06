@@ -26,4 +26,3 @@ export function rankOf(id) {
   }).length + 1;
 }
 
-export function deleteOldScores() {}

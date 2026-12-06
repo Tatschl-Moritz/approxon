@@ -2,20 +2,36 @@
 # - Wortbildmarke (SVG, PNG), Bildzeichen/Favicon (SVG, PNG)
 # - Bewegungsmarke (MP4 + WebM + Poster)
 # - Bild "Teilchenspuren" (WebP + JPG)
-import math, os, random, subprocess, shutil
+import math, os, random, subprocess, shutil, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 
-OUT = "/home/claude/approxon/web/public/media"
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "web", "public", "media")
 os.makedirs(OUT, exist_ok=True)
-FONT = "/home/claude/build/SpaceGrotesk-600.ttf"
+BUILD = tempfile.mkdtemp(prefix="approxon-brand-")
 
-BG = (11, 14, 26)
-TEAL = (94, 234, 212)
-VIOLET = (167, 139, 250)
-TEXT = (232, 236, 248)
+# Space Grotesk 600 (SemiBold) aus der im Projekt vorhandenen Variable-Font
+# extrahieren, statt eine separate statische TTF-Datei vorauszusetzen.
+_VARFONT = os.path.join(
+    HERE, "..", "web", "node_modules", "@fontsource-variable", "space-grotesk",
+    "files", "space-grotesk-latin-wght-normal.woff2",
+)
+_vf = TTFont(_VARFONT)
+_vf.flavor = None
+FONT = os.path.join(BUILD, "SpaceGrotesk-600.ttf")
+instancer.instantiateVariableFont(_vf, {"wght": 600}).save(FONT)
+
+# Eine einzige Markenfarbe (Butter-Gelb) statt Türkis-Violett-Verlauf.
+# Schwarz/Creme entsprechen exakt den Website-Tokens (styles.css --bg/--text).
+ACCENT = (240, 220, 140)   # #F0DC8C
+TEAL = ACCENT
+VIOLET = ACCENT
+BG = (15, 14, 12)          # #0F0E0C
+TEXT = (237, 232, 223)     # #EDE8DF
 
 def lerp(a, b, t):
     return tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(3))
@@ -88,7 +104,7 @@ write("approxon-wortbildmarke.svg",
       + symbol_svg_inner() + '<path d="%s" fill="%s"/></svg>' % (d, hexc(TEXT)))
 write("approxon-wortbildmarke-hell.svg",
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d 64" role="img" aria-label="Approxon">' % W
-      + symbol_svg_inner() + '<path d="%s" fill="%s"/></svg>' % (d, "#0b0e1a"))
+      + symbol_svg_inner() + '<path d="%s" fill="%s"/></svg>' % (d, hexc(BG)))
 
 # ---------- Raster-Renderer (für PNG + Video) ----------
 def draw_wave(draw, pts, s, ox, oy, width, progress=1.0, c0=TEAL, c1=VIOLET):
@@ -124,7 +140,7 @@ img.resize((180, 180), Image.LANCZOS).save(os.path.join(OUT, "apple-touch-icon.p
 # ---------- Bewegungsmarke (Video) ----------
 VW, VH, FPS, FRAMES = 1280, 720, 30, 96
 pil_font = ImageFont.truetype(FONT, 120 * 2)
-frames_dir = "/home/claude/build/frames"
+frames_dir = os.path.join(BUILD, "frames")
 shutil.rmtree(frames_dir, ignore_errors=True)
 os.makedirs(frames_dir)
 
@@ -175,9 +191,10 @@ subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", frames_dir + "/f%03d.png",
                 "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "36", "-row-mt", "1",
                 os.path.join(OUT, "approxon-bewegungsmarke.webm")], check=True)
-shutil.copy(os.path.join(frames_dir, "f%03d.png" % (FRAMES - 1)), "/home/claude/build/poster.png")
-Image.open("/home/claude/build/poster.png").save(os.path.join(OUT, "approxon-bewegungsmarke-poster.webp"), quality=85)
-Image.open("/home/claude/build/poster.png").convert("RGB").resize((1200, 675), Image.LANCZOS).save(os.path.join(OUT, "og-image.png"))
+poster_path = os.path.join(BUILD, "poster.png")
+shutil.copy(os.path.join(frames_dir, "f%03d.png" % (FRAMES - 1)), poster_path)
+Image.open(poster_path).save(os.path.join(OUT, "approxon-bewegungsmarke-poster.webp"), quality=85)
+Image.open(poster_path).convert("RGB").resize((1200, 675), Image.LANCZOS).save(os.path.join(OUT, "og-image.png"))
 
 # ---------- Bild: Teilchenspuren (Blasenkammer-Stil, prozedural) ----------
 random.seed(7)

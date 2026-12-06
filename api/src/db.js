@@ -78,8 +78,3 @@ export function rankOf(id) {
   `).get(row.mode, row.level, row.focus, row.day, row.score, row.score, row.duration_ms);
   return better.n + 1;
 }
-
-// Speicherdauer laut Datenschutzerklärung: 12 Monate
-export function deleteOldScores() {
-  db.prepare("DELETE FROM scores WHERE created_at < datetime('now', '-12 months')").run();
-}

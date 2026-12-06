@@ -108,7 +108,7 @@ export default function License() {
         <p>
           Grundsätzlich kannst du binnen <strong>14 Tagen</strong> ohne Angabe von Gründen vom Vertrag zurücktreten
           (§ 11 FAGG). Die Frist beginnt mit dem Vertragsabschluss. Für den Rücktritt genügt eine eindeutige
-          Erklärung, z. B. per E-Mail an {company.supportEmail}.
+          Erklärung, z. B. per E-Mail an {company.email}.
         </p>
         <p>
           <strong>Vorzeitiges Erlöschen:</strong> Bei digitalen Inhalten erlischt das Rücktrittsrecht, wenn wir
@@ -174,7 +174,7 @@ export default function License() {
           Verbraucher:innen gilt § 14 KSchG (Gericht an deinem Wohnsitz).
         </p>
         <p>
-          Beschwerden richtest du bitte an <a href={"mailto:" + company.complaintsEmail}>{company.complaintsEmail}</a>.
+          Beschwerden richtest du bitte an <a href={"mailto:" + company.email}>{company.email}</a>.
           Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer
           Verbraucherschlichtungsstelle teilzunehmen.
         </p>

@@ -4,9 +4,7 @@ import Reveal from "../components/Reveal.jsx";
 import { company } from "../data/company.js";
 
 const TEAM = [
-  { initials: "MT", name: "Moritz Tatschl", role: "Gründer, Entwicklung & Geschäftsführung" },
-  { initials: "LH", name: "Lena Hofer", role: "Physik-Inhalte & Aufgabenbibliothek (fiktiv)" },
-  { initials: "JB", name: "Jonas Berger", role: "Design, Sound & Marketing (fiktiv)" }
+  { initials: "MT", name: "Moritz Tatschl", role: "Gründer, Entwicklung, Design & Geschäftsführung" }
 ];
 
 const NICE = [
@@ -45,14 +43,14 @@ export default function About() {
             width="1600"
             height="900"
             loading="lazy"
-            alt="Abstrakte Grafik: Von einem hellen Punkt gehen viele gekrümmte und spiralförmige Linien in Türkis und Violett aus, wie Teilchenspuren in einer Blasenkammer."
+            alt="Abstrakte Grafik: Von einem hellen Punkt gehen viele gekrümmte und spiralförmige Linien in Butter-Gelb aus, wie Teilchenspuren in einer Blasenkammer."
           />
         </picture>
         <figcaption>„Teilchenspuren“ – prozedural erzeugte Grafik, eigenes Werk von Approxon Labs.</figcaption>
       </figure>
 
       <h2>Team</h2>
-      <p className="muted">{company.employees} Mitarbeiter:innen, Sitz in {company.city}.</p>
+      <p className="muted">Ein-Personen-Firma, Sitz in {company.city}.</p>
       <ul className="grid" style={{ listStyle: "none", padding: 0 }}>
         {TEAM.map(function (p) {
           return (
@@ -61,7 +59,7 @@ export default function About() {
                 aria-hidden="true"
                 style={{
                   width: 52, height: 52, borderRadius: "50%", display: "grid", placeItems: "center", flex: "none",
-                  background: "linear-gradient(135deg, var(--accent), var(--accent-2))", color: "var(--on-accent)",
+                  background: "var(--accent)", color: "var(--on-accent)",
                   fontFamily: "var(--font-display)", fontWeight: 700
                 }}
               >
@@ -83,7 +81,7 @@ export default function About() {
         <h3>1. Wortbildmarke „approxon“</h3>
         <div className="grid" style={{ alignItems: "center" }}>
           <div className="wordmark-box">
-            <img src="/media/approxon-wortbildmarke.svg" alt="Wortbildmarke: zwei geschwungene Linien in Türkis-Violett-Verlauf mit einem violetten Punkt am Ende der oberen Linie, daneben der Schriftzug approxon in Kleinbuchstaben." width="264" height="64" style={{ width: "100%", maxWidth: "340px", height: "auto" }} />
+            <img src="/media/approxon-wortbildmarke.svg" alt="Wortbildmarke: zwei geschwungene Linien in Butter-Gelb mit einem gelben Punkt am Ende der oberen Linie, daneben der Schriftzug approxon in Kleinbuchstaben." width="264" height="64" style={{ width: "100%", maxWidth: "340px", height: "auto" }} />
           </div>
           <div className="wordmark-box light">
             <img src="/media/approxon-wortbildmarke-hell.svg" alt="Dieselbe Wortbildmarke auf hellem Hintergrund mit dunklem Schriftzug." width="264" height="64" style={{ width: "100%", maxWidth: "340px", height: "auto" }} />
@@ -93,14 +91,13 @@ export default function About() {
         <ul>
           <li><strong>Bildzeichen:</strong> Die zwei Wellen bilden das Ungefähr-Zeichen ≈. Gleichzeitig sind sie Wellen wie in der Physik (Schwingung, Welle-Teilchen-Dualismus).</li>
           <li><strong>Der Punkt:</strong> ein Teilchen, das auf der Welle reitet – das „-on“ im Namen.</li>
-          <li><strong>Farbverlauf:</strong> Türkis (Ruhe, Präzision) geht in Violett (Energie, kurze Wellenlänge) über – vom sichtbaren Spektrum inspiriert.</li>
+          <li><strong>Farbe:</strong> ein einziges warmes Butter-Gelb statt eines Verlaufs – bewusst reduziert, hoher Kontrast auf dunklem Grund, ruhig statt grell.</li>
           <li><strong>Schriftzug:</strong> Space Grotesk in Kleinbuchstaben, technisch und freundlich zugleich.</li>
         </ul>
         <ul className="swatches" aria-label="Markenfarben">
-          <li><span className="swatch" style={{ background: "#5eead4" }} aria-hidden="true" /> Türkis #5EEAD4</li>
-          <li><span className="swatch" style={{ background: "#a78bfa" }} aria-hidden="true" /> Violett #A78BFA</li>
-          <li><span className="swatch" style={{ background: "#0b0e1a" }} aria-hidden="true" /> Nachtblau #0B0E1A</li>
-          <li><span className="swatch" style={{ background: "#e8ecf8" }} aria-hidden="true" /> Hell #E8ECF8</li>
+          <li><span className="swatch" style={{ background: "#f0dc8c" }} aria-hidden="true" /> Butter-Gelb #F0DC8C</li>
+          <li><span className="swatch" style={{ background: "#0f0e0c" }} aria-hidden="true" /> Schwarz #0F0E0C</li>
+          <li><span className="swatch" style={{ background: "#ede8df" }} aria-hidden="true" /> Creme #EDE8DF</li>
         </ul>
       </Reveal>
 
@@ -133,9 +130,9 @@ export default function About() {
             Dein Browser kann das Video nicht abspielen. <a href="/media/approxon-bewegungsmarke.mp4">MP4 herunterladen</a>.
           </video>
           <figcaption id="bewegung-desc">
-            <strong>Textbeschreibung (Video ohne Ton, 3,2 Sekunden):</strong> Auf nachtblauem Grund zeichnen sich zwei
-            Wellenlinien von links nach rechts. Am Ende der oberen Welle springt ein violetter Punkt federnd ins
-            Bild. Danach erscheint Buchstabe für Buchstabe der Schriftzug „approxon“.
+            <strong>Textbeschreibung (Video ohne Ton, 3,2 Sekunden):</strong> Auf schwarzem Grund zeichnen sich zwei
+            Wellenlinien in Butter-Gelb von links nach rechts. Am Ende der oberen Welle springt ein gelber Punkt
+            federnd ins Bild. Danach erscheint Buchstabe für Buchstabe der Schriftzug „approxon“.
           </figcaption>
         </figure>
         <h4>Bedeutung</h4>
@@ -183,8 +180,9 @@ export default function About() {
             wie sie bei Lern-Apps verbreitet sind.
           </li>
           <li>
-            <strong>Farbwahl:</strong> Wir nutzen einen Türkis-Violett-Verlauf auf Nachtblau. Einzelne Farben bekannter
-            Lern-Apps (z. B. ein sattes Grün oder ein kräftiges Rot) haben wir bewusst nicht als Hauptfarbe gewählt.
+            <strong>Farbwahl:</strong> Wir nutzen bewusst nur eine einzige Farbe (Butter-Gelb auf Schwarz) statt eines
+            Verlaufs oder mehrerer Akzentfarben. Einzelne Farben bekannter Lern-Apps (z. B. ein sattes Grün, eine
+            Türkis-Violett-Kombination oder ein kräftiges Rot) haben wir bewusst nicht gewählt.
           </li>
           <li>
             <strong>Positionswahl:</strong> Wir setzen keine Positionsmarke ein und platzieren das Logo nicht an

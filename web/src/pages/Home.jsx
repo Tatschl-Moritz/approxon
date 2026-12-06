@@ -29,7 +29,7 @@ function HeroMeta() {
       <span className="eyebrow">Lernspiel – {company.founded} / v1.0</span>
       <p className="hero-meta-right">
         <strong>{company.city}, {company.country}</strong>
-        {company.name} · {company.employees} Personen
+        {company.name} · Ein-Personen-Firma
       </p>
     </div>
   );

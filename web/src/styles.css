@@ -2,8 +2,8 @@
    Approxon – Design-Tokens
    Stil angelehnt an tatschlmoritz.com: warmes Schwarz, Creme,
    große Display-Typografie, Mono-Labels in Versalien.
-   Alle Text-Kontraste ≥ 4.5:1, UI-Kontraste ≥ 3:1 (WCAG 2.2 AA),
-   nachgerechnet für Hell- und Dunkelmodus.
+   Nur ein Farbmodus (dunkel) – kein Hell/Dunkel-Umschalter.
+   Alle Text-Kontraste ≥ 4.5:1, UI-Kontraste ≥ 3:1 (WCAG 2.2 AA).
    ============================================================ */
 :root {
   --bg: #0f0e0c;
@@ -13,12 +13,11 @@
   --border-strong: #6b675f;     /* 3.4:1 – Rahmen von Eingabefeldern */
   --text: #ede8df;              /* 15.8:1 */
   --muted: #a8a397;             /* 7.7:1 */
-  --accent: #5eead4;            /* Marken-Türkis, 13:1 */
-  --accent-2: #c4b5fd;          /* Marken-Violett (aufgehellt), 10.5:1 */
+  --accent: #f0dc8c;            /* Butter-Gelb, 14.1:1 – einzige Akzentfarbe der ganzen Marke */
   --on-accent: #0f0e0c;
   --btn-bg: #ede8df;
   --btn-fg: #0f0e0c;
-  --btn-hover: #5eead4;
+  --btn-hover: #f0dc8c;
   --success: #4ade80;
   --danger: #fb7185;
   --focus: #fcd34d;
@@ -36,28 +35,6 @@
   --gutter: clamp(20px, 4vw, 56px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  --bg: #f5f2eb;
-  --surface: #ebe7de;
-  --surface-2: #e2ddd2;
-  --border: rgba(44, 40, 32, 0.14);
-  --border-strong: #8a8476;     /* 3.3:1 */
-  --text: #2c2820;              /* 13.1:1 */
-  --muted: #5f594e;             /* 6.2:1 */
-  --accent: #0f6b63;            /* dunkles Marken-Türkis, 5.7:1 */
-  --accent-2: #6d28d9;          /* 6.4:1 */
-  --on-accent: #f5f2eb;
-  --btn-bg: #2c2820;
-  --btn-fg: #f5f2eb;
-  --btn-hover: #0f6b63;
-  --success: #166534;
-  --danger: #b91c1c;
-  --focus: #b4410b;
-  --grid-dot: rgba(44, 40, 32, 0.08);
-  --header-bg: rgba(245, 242, 235, 0.85);
-  color-scheme: light;
 }
 
 *,
@@ -231,20 +208,6 @@ kbd {
   text-decoration-thickness: 2px;
 }
 
-.icon-button {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-}
-.icon-button:hover { background: var(--surface-2); }
-.icon-button svg { width: 18px; height: 18px; }
-
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -417,7 +380,7 @@ main:focus { outline: none; }
   border: 1px solid var(--border-strong);
   color: var(--text);
 }
-.pill-pro { border-color: var(--accent-2); color: var(--accent-2); }
+.pill-pro { background: var(--text); border-color: var(--text); color: var(--bg); }
 
 .table-wrap { overflow-x: auto; }
 table {
@@ -746,7 +709,7 @@ fieldset { border: 1px solid var(--border-strong); border-radius: var(--radius);
 .timer-bar span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #5eead4, #a78bfa);
+  background: var(--accent);
 }
 
 .topic-grid {
@@ -792,7 +755,7 @@ fieldset { border: 1px solid var(--border-strong); border-radius: var(--radius);
   height: auto;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: #0b0e1a;
+  background: var(--bg);
   display: block;
 }
 .brand-figure figcaption { color: var(--muted); font-size: 0.93rem; margin-top: 0.6rem; }
@@ -802,7 +765,7 @@ fieldset { border: 1px solid var(--border-strong); border-radius: var(--radius);
   padding: 2.5rem 1.5rem;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: #0b0e1a;
+  background: var(--bg);
 }
 .wordmark-box.light { background: #f4f6fb; }
 .swatches { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; padding: 0; }

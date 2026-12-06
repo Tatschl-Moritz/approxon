@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Logo from "./Logo.jsx";
 import CookieBanner from "./CookieBanner.jsx";
 import { resetConsent } from "../lib/consent.js";
-import { currentTheme, setTheme } from "../lib/theme.js";
 import { company } from "../data/company.js";
 
 const NAV = [
@@ -22,24 +21,7 @@ function navClass() {
 
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setThemeState] = useState(currentTheme());
   const location = useLocation();
-
-  function toggleTheme() {
-    let next = "light";
-    if (theme === "light") {
-      next = "dark";
-    }
-    setTheme(next);
-    setThemeState(next);
-  }
-
-  let themeIcon = <Sun aria-hidden="true" />;
-  let themeLabel = "Hellen Modus aktivieren";
-  if (theme === "light") {
-    themeIcon = <Moon aria-hidden="true" />;
-    themeLabel = "Dunklen Modus aktivieren";
-  }
 
   useEffect(function () {
     setMenuOpen(false);
@@ -89,9 +71,6 @@ export default function Layout() {
             </ul>
           </nav>
           <div className="header-actions">
-            <button type="button" className="icon-button" onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
-              {themeIcon}
-            </button>
             <Link to="/spielen" className="status-pill">Tageschallenge live</Link>
             <button
               type="button"

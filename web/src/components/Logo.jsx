@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { useId } from "react";
 
 // Bildzeichen von Approxon: zwei Wellen (≈) + Teilchen.
 // Gleiche Geometrie wie /media/approxon-bildzeichen.svg (siehe tools/brand.py).
@@ -19,7 +18,6 @@ const UPPER = wavePath(25);
 const LOWER = wavePath(41);
 
 export default function Logo(props) {
-  const gradientId = useId();
   let animate = false;
   if (props.animate === true) {
     animate = true;
@@ -34,16 +32,10 @@ export default function Logo(props) {
 
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" className={props.className}>
-      <defs>
-        <linearGradient id={gradientId} x1="8" y1="0" x2="56" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#5eead4" />
-          <stop offset="1" stopColor="#a78bfa" />
-        </linearGradient>
-      </defs>
       <motion.path
         d={UPPER}
         fill="none"
-        stroke={"url(#" + gradientId + ")"}
+        stroke="var(--accent)"
         strokeWidth="5"
         strokeLinecap="round"
         initial={initialPath}
@@ -53,7 +45,7 @@ export default function Logo(props) {
       <motion.path
         d={LOWER}
         fill="none"
-        stroke={"url(#" + gradientId + ")"}
+        stroke="var(--accent)"
         strokeWidth="5"
         strokeLinecap="round"
         initial={initialPath}
@@ -64,7 +56,7 @@ export default function Logo(props) {
         cx="55.5"
         cy="25"
         r="5"
-        fill="#a78bfa"
+        fill="var(--accent)"
         initial={initialDot}
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 320, damping: 14, delay: 0.9 }}

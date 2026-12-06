@@ -11,7 +11,7 @@ import {
   freeTopicsForLevel, normalizeLevel, normalizeFocus, DAILY_LENGTH
 } from "../../shared/tasks.js";
 import { createRng, randomSeed } from "../../shared/random.js";
-import { saveScore, topScores, rankOf, deleteOldScores } from "./db.js";
+import { saveScore, topScores, rankOf } from "./db.js";
 
 function env(name, fallback) {
   const value = process.env[name];
@@ -55,8 +55,6 @@ function cleanupSessions() {
   }
 }
 setInterval(cleanupSessions, 60000).unref();
-setInterval(deleteOldScores, 24 * 3600 * 1000).unref();
-deleteOldScores();
 
 function nextTask(session) {
   if (session.mode === "daily") {

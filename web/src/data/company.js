@@ -7,26 +7,20 @@ export const company = {
   name: "Approxon Labs GmbH",
   brand: "Approxon",
   legalForm: "Gesellschaft mit beschränkter Haftung",
-  street: "Beispielgasse 42/7",
-  zip: "1040",
+  street: "Ruedengasse 13/35",
+  zip: "1030",
   city: "Wien",
   country: "Österreich",
-  phone: "+43 1 000 00 00",
-  phoneHref: "+4310000000",
-  email: "hallo@approxon.example",
-  supportEmail: "support@approxon.example",
-  complaintsEmail: "beschwerden@approxon.example",
-  privacyEmail: "datenschutz@approxon.example",
-  accessibilityEmail: "barrierefreiheit@approxon.example",
+  email: "moritz@tatschl.dev",
   website: "https://approxon.tatschlmoritz.com",
   fn: "FN 000000x (fiktiv)",
   court: "Handelsgericht Wien",
   uid: "ATU00000000 (fiktiv)",
   gisa: "GISA-Zahl 00000000 (fiktiv)",
   founded: "2026",
-  employees: 3,
+  employees: 1,
   ceo: "Moritz Tatschl",
-  shareholders: "Moritz Tatschl (60 %), Lena Hofer (20 %), Jonas Berger (20 %) – fiktiv",
+  shareholders: "Moritz Tatschl (100 %) – fiktiv",
   authority: "Magistratisches Bezirksamt für den 4. Bezirk, Wien",
   chamber: "Wirtschaftskammer Wien, Fachgruppe Unternehmensberatung, Buchhaltung und Informationstechnologie (UBIT)",
   trade: "Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik (freies Gewerbe)",
@@ -38,9 +32,8 @@ export const company = {
   realOperator: {
     note: "Approxon Labs GmbH ist ein fiktives Unternehmen, erstellt im Rahmen einer Lehrveranstaltung an der TU Wien. Es werden keine Produkte verkauft, alle Käufe sind simuliert.",
     name: "Moritz Tatschl",
-    address: "[Adresse eintragen]",
-    email: "[E-Mail eintragen]"
+    email: "moritz@tatschl.dev"
   }
 };
 
-export const LAST_UPDATED = "24. November 2026";
+export const LAST_UPDATED = "30. November 2026";

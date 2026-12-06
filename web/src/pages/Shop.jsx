@@ -160,7 +160,7 @@ export default function Shop() {
           </ul>
           <Link to="/spielen" className="btn btn-secondary">Gratis spielen</Link>
         </section>
-        <section className="card" aria-labelledby="p-pro" style={{ borderColor: "var(--accent-2)" }}>
+        <section className="card" aria-labelledby="p-pro" style={{ borderColor: "var(--text)" }}>
           <h2 id="p-pro" style={{ marginTop: 0 }}>Approxon Pro</h2>
           <p style={{ fontSize: "2rem", fontFamily: "var(--font-display)", margin: "0 0 0.25rem" }}>{euro(PRICE)}</p>
           <p className="hint">Einmalzahlung, inkl. 20 % USt. Kein Abo.</p>
