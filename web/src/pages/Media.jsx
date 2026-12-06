@@ -49,7 +49,7 @@ export default function Media() {
       </div>
       <div className="table-wrap">
         <table>
-          <caption>Eigene Medien – Urheber: {company.ceo} für {company.name}, alle Rechte vorbehalten</caption>
+          <caption>Eigene Medien – Urheber: {company.ceo} – Werknutzungsrecht: {company.name}</caption>
           <thead>
             <tr><th scope="col">Werk</th><th scope="col">Medienart</th><th scope="col">Dateien</th></tr>
           </thead>
@@ -62,14 +62,15 @@ export default function Media() {
       </div>
       <div className="prose">
         <p>
-          <strong>Verwertungsrechte:</strong> Die Verwertungsrechte an diesen Werken (Vervielfältigung, Verbreitung,
-          Zurverfügungstellung im Internet, §§ 14 ff. UrhG) liegen bei {company.name}. Weil die Werke selbst
-          erstellt wurden, bestehen keine Rechte Dritter, die wir einholen müssten. Wie du Approxon nutzen darfst,
-          regelt unsere <Link to="/lizenz">Lizenz</Link>.
+          <strong>Verwertungsrechte:</strong> Urheber der eigenen Werke ist {company.ceo}. Das Urheberrecht selbst
+          ist an ihn gebunden und nicht übertragbar (Schöpferprinzip). Er hat der {company.name} das
+          ausschließliche, unbefristete Werknutzungsrecht (§ 24 UrhG) eingeräumt. Damit darf die GmbH die Werke
+          vervielfältigen, verbreiten und im Internet zur Verfügung stellen (§§ 14 ff. UrhG). Rechte Dritter
+          bestehen nicht. Wie du Approxon nutzen darfst, regelt unsere <Link to="/lizenz">Lizenz</Link>.
         </p>
         <p>
           <strong>Hinweis zu KI-Unterstützung:</strong> Die Programme, mit denen Grafiken und Animation
-          erzeugt wurden, sowie Teile des Codes und der Texte sind mit Unterstützung eines KI-Assistenten
+          erzeugt wurden, sowie Teile des Codes sind mit Unterstützung eines KI-Assistenten
           entstanden. Nach dem Schöpferprinzip schützt das Urheberrecht nur die eigentümliche geistige Schöpfung
           eines Menschen (§ 1 UrhG). Geschützt sind daher die von uns gestalteten und ausgewählten Elemente;
           soweit ein Teil ohne ausreichenden menschlichen schöpferischen Beitrag entstanden ist, genießt er
